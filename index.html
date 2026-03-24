@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Left) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-bolt"></i> Antigravity AI</h2>
+            </div>
+            <button id="new-chat-btn" class="new-chat-btn">
+                <i class="fa-solid fa-plus"></i> New Chat
+            </button>
+            <div class="conversation-list" id="conversation-list"></div>
+        </aside>
+
+        <!-- Main Chat Area (Center) -->
+        <main class="main-content">
+            <header style="position: absolute; top: 1rem; width: 100%; display: flex; justify-content: center; align-items: center; z-index: 20; padding: 0 1rem; pointer-events: none;">
+                <div class="mode-switch" id="mode-switch" style="pointer-events: auto; display: flex; background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: 2rem; padding: 0.25rem; backdrop-filter: blur(10px);">
+                    <button id="mode-chat-btn" class="switch-btn active">Chat</button>
+                    <button id="mode-image-btn" class="switch-btn">Image Gen</button>
+                </div>
+                <button id="settings-btn" class="action-btn" title="Settings" style="pointer-events: auto; background: var(--bg-surface); border: 1px solid var(--border-glass); position: absolute; right: 1.5rem;">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </header>
+
+            <!-- Chat Container -->
+            <div class="chat-container" id="chat-container">
+                <div class="welcome-screen" id="chat-welcome-screen">
+                    <h1>How can I help you today?</h1>
+                    <p>Enter a prompt to chat with the AI.</p>
+                </div>
+            </div>
+
+            <!-- Image Container -->
+            <div class="chat-container" id="image-container" style="display: none;">
+                <div class="welcome-screen" id="image-welcome-screen">
+                    <h1>Image Generation</h1>
+                    <p>Describe what you want to see, and I will generate it.</p>
+                </div>
+            </div>
+
+            <!-- Input Area (Bottom) -->
+            <div class="input-container">
+                <!-- Image Preview Area -->
+                <div id="image-preview-container" class="image-preview-container" style="display: none;">
+                    <img id="image-preview-img" src="" alt="Preview">
+                    <button type="button" id="remove-image-btn" class="remove-image-btn"><i class="fa-solid fa-times"></i></button>
+                </div>
+                <form id="chat-form" class="input-form">
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    <textarea 
+                        id="user-input" 
+                        placeholder="Message Antigravity AI... (Shift+Enter for newline)" 
+                        rows="1"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button type="button" id="upload-image-btn" class="action-btn" title="Upload Image">
+                            <i class="fa-solid fa-paperclip"></i>
+                        </button>
+                        <button type="submit" id="send-btn" class="action-btn send-btn" title="Send Message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button type="button" id="close-settings-btn" class="close-btn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="hf-token-input">Hugging Face API Key</label>
+                    <input type="password" id="hf-token-input" placeholder="hf_...">
+                    <p class="help-text">Your key is stored locally in your browser.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings-btn" class="primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
